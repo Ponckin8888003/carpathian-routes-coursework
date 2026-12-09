@@ -18,7 +18,11 @@ function PeakProfile({ peaks, activeId, onActive, onSelect }) {
 
   const total = groups.reduce((sum, group) => sum + group.items.length, 0)
   const svgWidth = total * slotWidth + groups.length * 10 + 20
-  let cursor = 10
+  const starts = []
+  groups.reduce((position, group) => {
+    starts.push(position)
+    return position + group.items.length * slotWidth + 10
+  }, 10)
 
   function triangleHeight(heightM) {
     return 30 + ((heightM - minHeightM) / (maxHeightM - minHeightM)) * (maxH - 30)
@@ -38,10 +42,9 @@ function PeakProfile({ peaks, activeId, onActive, onSelect }) {
             <stop offset="100%" stopColor="#3f6a24" />
           </linearGradient>
         </defs>
-        {groups.map((group) => {
-          const start = cursor
+        {groups.map((group, groupIndex) => {
+          const start = starts[groupIndex]
           const width = group.items.length * slotWidth
-          cursor += width + 10
           return (
             <g key={group.massif.id}>
               {group.items.map((peak, index) => {

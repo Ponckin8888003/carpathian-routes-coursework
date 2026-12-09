@@ -51,7 +51,9 @@ npm run preview
 
 Публікація на GitHub Pages виконується workflow `.github/workflows/deploy.yml` після push у гілку `main`. У репозиторії: Settings → Pages → Source: GitHub Actions; Settings → Secrets and variables → Actions → Variables → `VITE_MAPY_API_KEY`.
 
-Адреса сайту: https://ponckin8888003.github.io/carpathian-routes/
+**Живе посилання:** https://ponckin8888003.github.io/carpathian-routes-coursework/
+
+Сайт відкривається після першого успішного запуску workflow (вкладка Actions). Базовий шлях збірки береться з назви репозиторію автоматично.
 
 ## Структура
 
